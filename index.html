@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>朱韵晴摄影作品集</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f6f0e8;
+      --muted: #beb4a7;
+      --soft: #8f8578;
+      --paper: #f3eadc;
+      --charcoal: #12100e;
+      --panel: rgba(21, 18, 16, 0.78);
+      --panel-strong: rgba(11, 10, 9, 0.9);
+      --line: rgba(246, 240, 232, 0.18);
+      --line-strong: rgba(246, 240, 232, 0.36);
+      --accent: #d9a441;
+      --accent-cool: #7ea28b;
+      --accent-warm: #c75e48;
+      --active-bg: url("assets/images/photo-05.jpg");
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--charcoal);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      background: var(--charcoal);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .portfolio {
+      position: relative;
+      min-height: 100vh;
+      isolation: isolate;
+    }
+
+    .portfolio::before {
+      position: fixed;
+      inset: -24px;
+      z-index: -2;
+      content: "";
+      background-image: var(--active-bg);
+      background-position: center;
+      background-size: cover;
+      filter: blur(24px) saturate(1.05);
+      opacity: 0.24;
+      transform: scale(1.04);
+      transition: background-image 420ms ease, opacity 420ms ease;
+    }
+
+    .portfolio::after {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background:
+        linear-gradient(90deg, rgba(8, 7, 6, 0.92), rgba(8, 7, 6, 0.62) 42%, rgba(8, 7, 6, 0.86)),
+        linear-gradient(180deg, rgba(8, 7, 6, 0.72), rgba(8, 7, 6, 0.95));
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      padding: 18px 34px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12, 10, 9, 0.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      color: var(--accent);
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 650;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 2px;
+      color: var(--soft);
+      font-size: 0.76rem;
+      letter-spacing: 0;
+    }
+
+    .top-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-cool);
+    }
+
+    .viewer {
+      display: grid;
+      min-height: calc(100vh - 76px);
+      padding: 34px;
+      align-items: center;
+    }
+
+    .viewer-grid {
+      display: grid;
+      grid-template-columns: minmax(190px, 270px) minmax(0, 1fr) minmax(190px, 260px);
+      gap: 28px;
+      width: min(1540px, 100%);
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .meta {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 560px;
+      padding: 22px 0;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .meta-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 4.1rem;
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .stage {
+      position: relative;
+      display: grid;
+      min-height: 610px;
+      place-items: center;
+    }
+
+    .photo-frame {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      width: min(100%, 860px);
+      height: min(68vh, 760px);
+      min-height: 520px;
+      margin: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .main-photo {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      background: #0b0a09;
+      box-shadow: 0 34px 82px rgba(0, 0, 0, 0.42);
+      object-fit: contain;
+      transition: opacity 180ms ease, transform 320ms ease;
+      will-change: opacity, transform;
+    }
+
+    .is-changing .main-photo {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+
+    .side-preview {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      width: 162px;
+      height: 238px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      opacity: 0.42;
+      transform: translateY(-50%);
+      transition: transform 240ms ease, opacity 240ms ease;
+    }
+
+    .side-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .side-preview.left {
+      left: 0;
+      transform: translate(-28%, -50%) rotate(-2deg);
+    }
+
+    .side-preview.right {
+      right: 0;
+      transform: translate(28%, -50%) rotate(2deg);
+    }
+
+    .stage:hover .side-preview {
+      opacity: 0.62;
+    }
+
+    .nav-button {
+      position: absolute;
+      top: 50%;
+      z-index: 8;
+      display: grid;
+      width: 48px;
+      height: 64px;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: rgba(18, 16, 14, 0.74);
+      color: var(--ink);
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .nav-button:hover {
+      border-color: rgba(217, 164, 65, 0.72);
+      background: rgba(39, 33, 26, 0.92);
+      transform: translateY(-50%) scale(1.03);
+    }
+
+    .nav-button.prev {
+      left: max(4px, 2%);
+    }
+
+    .nav-button.next {
+      right: max(4px, 2%);
+    }
+
+    .nav-button span {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .caption-strip {
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      left: 0;
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: min(860px, 100%);
+      margin: 0 auto;
+      padding: 0 8px;
+      pointer-events: none;
+    }
+
+    .counter {
+      align-self: center;
+      color: var(--muted);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      white-space: nowrap;
+    }
+
+    .counter strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .progress {
+      position: absolute;
+      right: 0;
+      bottom: -18px;
+      left: 0;
+      width: min(680px, 72%);
+      height: 2px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-cool));
+      transition: width 260ms ease;
+    }
+
+    .controls {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 560px;
+      padding: 22px 0;
+    }
+
+    .filter-panel,
+    .tool-panel {
+      display: grid;
+      gap: 12px;
+    }
+
+    .panel-label {
+      color: var(--soft);
+      font-size: 0.78rem;
+    }
+
+    .filter-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .filter-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      cursor: pointer;
+      transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .filter-button:hover,
+    .filter-button.is-active {
+      border-color: rgba(217, 164, 65, 0.62);
+      background: rgba(217, 164, 65, 0.11);
+      color: var(--ink);
+    }
+
+    .filter-button span:last-child {
+      color: var(--soft);
+      font-size: 0.82rem;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 48px);
+      gap: 10px;
+    }
+
+    .icon-button {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      cursor: pointer;
+      line-height: 1;
+      transition: color 160ms ease, border-color 160ms ease, background 160ms ease, transform 160ms ease;
+    }
+
+    .icon-button:hover {
+      border-color: rgba(126, 162, 139, 0.78);
+      background: rgba(126, 162, 139, 0.13);
+      transform: translateY(-1px);
+    }
+
+    .icon-button[aria-pressed="true"] {
+      border-color: rgba(217, 164, 65, 0.72);
+      color: var(--accent);
+    }
+
+    .thumb-section {
+      width: min(1540px, 100%);
+      margin: 0 auto;
+      padding: 0 34px 42px;
+    }
+
+    .thumb-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .thumb-head h2 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .thumb-head span {
+      color: var(--soft);
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    .thumbs {
+      display: grid;
+      grid-auto-columns: 94px;
+      grid-auto-flow: column;
+      gap: 10px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 0 0 14px;
+      scrollbar-color: rgba(246, 240, 232, 0.28) transparent;
+    }
+
+    .thumb-button {
+      position: relative;
+      width: 94px;
+      height: 126px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      opacity: 0.68;
+      transition: opacity 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .thumb-button img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.02);
+      transition: transform 220ms ease;
+    }
+
+    .thumb-button::after {
+      position: absolute;
+      right: 7px;
+      bottom: 6px;
+      color: var(--paper);
+      content: attr(data-number);
+      font-size: 0.72rem;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.82);
+    }
+
+    .thumb-button:hover,
+    .thumb-button.is-active {
+      border-color: rgba(217, 164, 65, 0.82);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .thumb-button:hover img,
+    .thumb-button.is-active img {
+      transform: scale(1.08);
+    }
+
+    .lightbox {
+      width: min(1180px, calc(100vw - 36px));
+      height: min(860px, calc(100vh - 36px));
+      padding: 0;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: rgba(10, 9, 8, 0.96);
+      color: var(--ink);
+    }
+
+    .lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox-inner {
+      position: relative;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      padding: 26px;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 100%;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 2;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: rgba(15, 13, 12, 0.82);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 1180px) {
+      .viewer-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .meta,
+      .controls {
+        min-height: auto;
+        padding: 0;
+      }
+
+      .meta {
+        display: block;
+        align-items: end;
+      }
+
+      .meta-title {
+        font-size: 3.2rem;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: end;
+      }
+
+      .filter-group {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stage {
+        min-height: 540px;
+      }
+
+      .photo-frame {
+        min-height: 470px;
+        height: 62vh;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        min-height: 66px;
+        padding: 14px 18px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      .brand h1 {
+        font-size: 0.98rem;
+      }
+
+      .brand span,
+      .top-stats {
+        display: none;
+      }
+
+      .viewer {
+        min-height: auto;
+        padding: 22px 16px 20px;
+      }
+
+      .meta {
+        gap: 16px;
+      }
+
+      .eyebrow {
+        margin-bottom: 10px;
+      }
+
+      .meta-title {
+        font-size: 2.35rem;
+        line-height: 1;
+      }
+
+      .stage {
+        min-height: 430px;
+        padding-bottom: 86px;
+      }
+
+      .photo-frame {
+        width: 100%;
+        height: 430px;
+        min-height: 430px;
+      }
+
+      .side-preview {
+        display: none;
+      }
+
+      .nav-button {
+        top: auto;
+        bottom: 22px;
+        width: 48px;
+        height: 48px;
+        transform: none;
+      }
+
+      .nav-button:hover {
+        transform: none;
+      }
+
+      .nav-button.prev {
+        left: calc(50% - 58px);
+      }
+
+      .nav-button.next {
+        right: calc(50% - 58px);
+      }
+
+      .caption-strip {
+        bottom: 82px;
+        padding: 0;
+      }
+
+      .counter {
+        font-size: 1rem;
+      }
+
+      .progress {
+        bottom: 10px;
+        width: 100%;
+      }
+
+      .controls {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-group {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-grid {
+        grid-template-columns: repeat(3, 48px);
+      }
+
+      .thumb-section {
+        padding: 0 16px 28px;
+      }
+
+      .thumb-head {
+        align-items: start;
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="portfolio" id="portfolio">
+    <header class="topbar">
+      <div class="brand" aria-label="朱韵晴摄影作品集">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div>
+          <h1>朱韵晴摄影作品集</h1>
+          <span>Photography Portfolio</span>
+        </div>
+      </div>
+      <div class="top-stats" aria-label="作品数量">
+        <span>15 张作品</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>5 张人像</span>
+      </div>
+    </header>
+
+    <section class="viewer" aria-label="作品轮播">
+      <div class="viewer-grid">
+        <aside class="meta">
+          <div>
+            <div class="eyebrow">Photography Portfolio</div>
+            <h2 class="meta-title">朱韵晴<br>摄影作品集</h2>
+          </div>
+        </aside>
+
+        <div class="stage" id="stage">
+          <button class="nav-button prev" type="button" id="prevBtn" aria-label="上一张">
+            <span aria-hidden="true">‹</span>
+          </button>
+
+          <div class="side-preview left" aria-hidden="true">
+            <img id="prevPreview" src="assets/thumbs/thumb-14.jpg" alt="">
+          </div>
+
+          <figure class="photo-frame">
+            <img class="main-photo" id="mainPhoto" src="assets/images/photo-05.jpg" alt="摄影作品 01">
+          </figure>
+
+          <div class="side-preview right" aria-hidden="true">
+            <img id="nextPreview" src="assets/thumbs/thumb-15.jpg" alt="">
+          </div>
+
+          <button class="nav-button next" type="button" id="nextBtn" aria-label="下一张">
+            <span aria-hidden="true">›</span>
+          </button>
+
+          <div class="caption-strip" aria-live="polite">
+            <div class="counter"><strong id="currentNumber">01</strong> / <span id="totalNumber">15</span></div>
+          </div>
+
+          <div class="progress" aria-hidden="true">
+            <span id="progressBar"></span>
+          </div>
+        </div>
+
+        <aside class="controls" aria-label="浏览控制">
+          <div class="filter-panel">
+            <div class="panel-label">筛选</div>
+            <div class="filter-group" role="tablist" aria-label="作品类别">
+              <button class="filter-button is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+                <span>全部</span>
+                <span>15</span>
+              </button>
+              <button class="filter-button" type="button" data-filter="landscape" role="tab" aria-selected="false">
+                <span>风景</span>
+                <span>10</span>
+              </button>
+              <button class="filter-button" type="button" data-filter="portrait" role="tab" aria-selected="false">
+                <span>人像</span>
+                <span>5</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tool-panel">
+            <div class="panel-label">操作</div>
+            <div class="tool-grid">
+              <button class="icon-button" type="button" id="shuffleBtn" title="随机一张" aria-label="随机一张">↯</button>
+              <button class="icon-button" type="button" id="playBtn" title="自动播放" aria-label="自动播放" aria-pressed="false">▶</button>
+              <button class="icon-button" type="button" id="expandBtn" title="放大查看" aria-label="放大查看">⛶</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="thumb-section" aria-label="缩略图列表">
+      <div class="thumb-head">
+        <h2>Selected Frames</h2>
+        <span id="thumbStatus">全部作品，15 张</span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="放大查看">
+    <div class="lightbox-inner">
+      <button class="close-button" type="button" id="closeLightbox" aria-label="关闭">×</button>
+      <img id="lightboxImage" src="assets/images/photo-05.jpg" alt="摄影作品 01">
+    </div>
+  </dialog>
+
+  <script>
+    const photos = [
+      { id: 5, type: "landscape", image: "assets/images/photo-05.jpg", thumb: "assets/thumbs/thumb-05.jpg" },
+      { id: 15, type: "portrait", image: "assets/images/photo-15.jpg", thumb: "assets/thumbs/thumb-15.jpg" },
+      { id: 11, type: "portrait", image: "assets/images/photo-11.jpg", thumb: "assets/thumbs/thumb-11.jpg" },
+      { id: 1, type: "landscape", image: "assets/images/photo-01.jpg", thumb: "assets/thumbs/thumb-01.jpg" },
+      { id: 2, type: "landscape", image: "assets/images/photo-02.jpg", thumb: "assets/thumbs/thumb-02.jpg" },
+      { id: 3, type: "landscape", image: "assets/images/photo-03.jpg", thumb: "assets/thumbs/thumb-03.jpg" },
+      { id: 4, type: "landscape", image: "assets/images/photo-04.jpg", thumb: "assets/thumbs/thumb-04.jpg" },
+      { id: 6, type: "landscape", image: "assets/images/photo-06.jpg", thumb: "assets/thumbs/thumb-06.jpg" },
+      { id: 7, type: "landscape", image: "assets/images/photo-07.jpg", thumb: "assets/thumbs/thumb-07.jpg" },
+      { id: 8, type: "landscape", image: "assets/images/photo-08.jpg", thumb: "assets/thumbs/thumb-08.jpg" },
+      { id: 9, type: "landscape", image: "assets/images/photo-09.jpg", thumb: "assets/thumbs/thumb-09.jpg" },
+      { id: 10, type: "landscape", image: "assets/images/photo-10.jpg", thumb: "assets/thumbs/thumb-10.jpg" },
+      { id: 12, type: "portrait", image: "assets/images/photo-12.jpg", thumb: "assets/thumbs/thumb-12.jpg" },
+      { id: 13, type: "portrait", image: "assets/images/photo-13.jpg", thumb: "assets/thumbs/thumb-13.jpg" },
+      { id: 14, type: "portrait", image: "assets/images/photo-14.jpg", thumb: "assets/thumbs/thumb-14.jpg" }
+    ];
+
+    const portfolio = document.querySelector("#portfolio");
+    const stage = document.querySelector("#stage");
+    const mainPhoto = document.querySelector("#mainPhoto");
+    const prevPreview = document.querySelector("#prevPreview");
+    const nextPreview = document.querySelector("#nextPreview");
+    const currentNumber = document.querySelector("#currentNumber");
+    const totalNumber = document.querySelector("#totalNumber");
+    const progressBar = document.querySelector("#progressBar");
+    const thumbStatus = document.querySelector("#thumbStatus");
+    const thumbs = document.querySelector("#thumbs");
+    const filterButtons = [...document.querySelectorAll(".filter-button")];
+    const playBtn = document.querySelector("#playBtn");
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImage = document.querySelector("#lightboxImage");
+
+    let activeFilter = "all";
+    let currentIndex = 0;
+    let autoplay = null;
+
+    const labels = {
+      all: "全部作品",
+      landscape: "风景作品",
+      portrait: "人像作品"
+    };
+
+    function getFilteredPhotos() {
+      if (activeFilter === "all") {
+        return photos;
+      }
+      return photos.filter((photo) => photo.type === activeFilter);
+    }
+
+    function twoDigits(number) {
+      return String(number).padStart(2, "0");
+    }
+
+    function wrap(index, list) {
+      return (index + list.length) % list.length;
+    }
+
+    function setChanging() {
+      stage.classList.add("is-changing");
+      window.setTimeout(() => stage.classList.remove("is-changing"), 170);
+    }
+
+    function renderThumbs(list) {
+      thumbs.innerHTML = "";
+      list.forEach((photo, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "thumb-button";
+        button.dataset.number = twoDigits(index + 1);
+        button.setAttribute("aria-label", `查看第 ${twoDigits(index + 1)} 张作品`);
+        if (index === currentIndex) {
+          button.classList.add("is-active");
+          button.setAttribute("aria-current", "true");
+        }
+
+        const image = document.createElement("img");
+        image.src = photo.thumb;
+        image.alt = "";
+        button.append(image);
+
+        button.addEventListener("click", () => {
+          currentIndex = index;
+          stopAutoplay();
+          render(true);
+        });
+
+        thumbs.append(button);
+      });
+    }
+
+    function render(animate = false) {
+      const list = getFilteredPhotos();
+      const total = list.length;
+      currentIndex = wrap(currentIndex, list);
+      const photo = list[currentIndex];
+      const prev = list[wrap(currentIndex - 1, list)];
+      const next = list[wrap(currentIndex + 1, list)];
+
+      if (animate) {
+        setChanging();
+      }
+
+      window.setTimeout(() => {
+        mainPhoto.src = photo.image;
+        mainPhoto.alt = `摄影作品 ${twoDigits(currentIndex + 1)}`;
+        prevPreview.src = prev.thumb;
+        nextPreview.src = next.thumb;
+        currentNumber.textContent = twoDigits(currentIndex + 1);
+        totalNumber.textContent = twoDigits(total);
+        thumbStatus.textContent = `${labels[activeFilter]}，${total} 张`;
+        progressBar.style.width = `${((currentIndex + 1) / total) * 100}%`;
+        portfolio.style.setProperty("--active-bg", `url("${photo.image}")`);
+        lightboxImage.src = photo.image;
+        lightboxImage.alt = `摄影作品 ${twoDigits(currentIndex + 1)}`;
+        renderThumbs(list);
+
+        const activeThumb = thumbs.querySelector(".is-active");
+        if (activeThumb) {
+          const targetLeft = activeThumb.offsetLeft - (thumbs.clientWidth / 2) + (activeThumb.clientWidth / 2);
+          thumbs.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: animate ? "smooth" : "auto"
+          });
+        }
+      }, animate ? 120 : 0);
+    }
+
+    function nextPhoto() {
+      currentIndex += 1;
+      render(true);
+    }
+
+    function prevPhoto() {
+      currentIndex -= 1;
+      render(true);
+    }
+
+    function stopAutoplay() {
+      if (autoplay) {
+        window.clearInterval(autoplay);
+        autoplay = null;
+      }
+      playBtn.setAttribute("aria-pressed", "false");
+      playBtn.textContent = "▶";
+    }
+
+    function toggleAutoplay() {
+      if (autoplay) {
+        stopAutoplay();
+        return;
+      }
+      playBtn.setAttribute("aria-pressed", "true");
+      playBtn.textContent = "Ⅱ";
+      autoplay = window.setInterval(nextPhoto, 3600);
+    }
+
+    document.querySelector("#prevBtn").addEventListener("click", () => {
+      stopAutoplay();
+      prevPhoto();
+    });
+
+    document.querySelector("#nextBtn").addEventListener("click", () => {
+      stopAutoplay();
+      nextPhoto();
+    });
+
+    document.querySelector("#shuffleBtn").addEventListener("click", () => {
+      const list = getFilteredPhotos();
+      let nextIndex = currentIndex;
+      if (list.length > 1) {
+        while (nextIndex === currentIndex) {
+          nextIndex = Math.floor(Math.random() * list.length);
+        }
+      }
+      currentIndex = nextIndex;
+      stopAutoplay();
+      render(true);
+    });
+
+    playBtn.addEventListener("click", toggleAutoplay);
+
+    document.querySelector("#expandBtn").addEventListener("click", () => {
+      stopAutoplay();
+      if (typeof lightbox.showModal === "function") {
+        lightbox.showModal();
+      }
+    });
+
+    document.querySelector("#closeLightbox").addEventListener("click", () => {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) {
+        lightbox.close();
+      }
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeFilter = button.dataset.filter;
+        currentIndex = 0;
+        stopAutoplay();
+        filterButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle("is-active", isActive);
+          item.setAttribute("aria-selected", String(isActive));
+        });
+        render(true);
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        stopAutoplay();
+        nextPhoto();
+      }
+
+      if (event.key === "ArrowLeft") {
+        stopAutoplay();
+        prevPhoto();
+      }
+
+      if (event.key === "Escape" && lightbox.open) {
+        lightbox.close();
+      }
+    });
+
+    let pointerStart = null;
+
+    stage.addEventListener("pointerdown", (event) => {
+      pointerStart = { x: event.clientX, y: event.clientY };
+    });
+
+    stage.addEventListener("pointerup", (event) => {
+      if (!pointerStart) {
+        return;
+      }
+
+      const deltaX = event.clientX - pointerStart.x;
+      const deltaY = event.clientY - pointerStart.y;
+      pointerStart = null;
+
+      if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY)) {
+        return;
+      }
+
+      stopAutoplay();
+      if (deltaX < 0) {
+        nextPhoto();
+      } else {
+        prevPhoto();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
